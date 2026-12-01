@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.25 - 2026-12-01
+
+- Fix browser OAuth consent handoff across multi-origin callback redirect chains: the generated form selects a same-origin HTML completion document with an escaped, validated callback URL, immediate meta refresh, and manual Continue link.
+- Preserve programmatic authorization POST HTTP 303 compatibility; keep PKCE, exact registered redirect URI, approval, opaque state, single-use code and existing request limits.
+- Add browser handoff security/round-trip regression tests and a reproducible local three-origin browser acceptance fixture.
+
 ## 0.9.24 - 2026-12-01
 
 - Accepts OAuth state up to 8192 UTF-8 bytes for Gemini and other MCP clients; raises only the authorization form parser limit to 64 KiB for percent encoding, while preserving PKCE, registered redirect URI, resource, approval secret and token-body validation.
