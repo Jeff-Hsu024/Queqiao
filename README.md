@@ -1,7 +1,7 @@
 # Queqiao
 
-**English** | [繁體中文](https://github.com/tibame201020/Queqiao/blob/main/README.zh-TW.md)
-[![Resource Safety Baseline](https://github.com/tibame201020/Queqiao/actions/workflows/resource-safety.yml/badge.svg)](https://github.com/tibame201020/Queqiao/actions/workflows/resource-safety.yml)
+**English** | [繁體中文](https://github.com/Jeff-Hsu024/Queqiao/blob/main/README.zh-TW.md)
+[![Resource Safety Baseline](https://github.com/Jeff-Hsu024/Queqiao/actions/workflows/resource-safety.yml/badge.svg)](https://github.com/Jeff-Hsu024/Queqiao/actions/workflows/resource-safety.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@tibame201020/queqiao.svg)](https://www.npmjs.com/package/@tibame201020/queqiao)
 
@@ -61,7 +61,7 @@ Complete these steps in order. Each recording below demonstrates only the task n
 
 Open **Gateway (`1`) → Set up Gateway**. Enter the public URL, Gateway service port, local management port, and the Worker connectivity mode chosen above.
 
-![Set up Gateway](https://raw.githubusercontent.com/tibame201020/Queqiao/main/docs/assets/workstation/quickstart/01-gateway-setup.gif)
+![Set up Gateway](https://raw.githubusercontent.com/Jeff-Hsu024/Queqiao/main/docs/assets/workstation/quickstart/01-gateway-setup.gif)
 
 **Done when:** the Gateway appears in the Gateway inventory as configured.
 
@@ -75,7 +75,7 @@ Select the configured Gateway and run **Start**.
 
 Open **Worker (`2`) → Set up Worker**. Setup creates the Worker plus its first Workspace authority in one task.
 
-![Set up Worker](https://raw.githubusercontent.com/tibame201020/Queqiao/main/docs/assets/workstation/quickstart/03-worker-setup.gif)
+![Set up Worker](https://raw.githubusercontent.com/Jeff-Hsu024/Queqiao/main/docs/assets/workstation/quickstart/03-worker-setup.gif)
 
 **Done when:** the Worker appears in Worker inventory and its Workspace is listed under **Workspace (`3`)**.
 
@@ -97,7 +97,7 @@ Use the generated code immediately. For a remote Worker, the self-contained join
 
 Open **Worker (`2`) → Join Gateway**. Choose the local Gateway or paste the join code produced on another host.
 
-![Join Worker](https://raw.githubusercontent.com/tibame201020/Queqiao/main/docs/assets/workstation/quickstart/06-worker-join.gif)
+![Join Worker](https://raw.githubusercontent.com/Jeff-Hsu024/Queqiao/main/docs/assets/workstation/quickstart/06-worker-join.gif)
 
 **Done when:** the Gateway shows the Worker as enrolled/reachable.
 
@@ -123,7 +123,7 @@ In the Gateway Inspector:
 
 Never put the approval secret in documentation, logs, repositories, or issue reports.
 
-![Add Queqiao connector in ChatGPT](https://raw.githubusercontent.com/tibame201020/Queqiao/main/docs/assets/workstation/quickstart/10-chatgpt-add-connector.png)
+![Add Queqiao connector in ChatGPT](https://raw.githubusercontent.com/Jeff-Hsu024/Queqiao/main/docs/assets/workstation/quickstart/10-chatgpt-add-connector.png)
 
 **Done when:** the AI client can reach Queqiao and a Worker-backed tool call can reach the expected Workspace.
 
@@ -138,13 +138,13 @@ If a future Queqiao release changes the public MCP tool schema, use ChatGPT's **
 ## What to do next
 
 - Adjust Workspace authority from **Workspace (`3`)** / **Access Profile (`4`)**.
-- Install and attach optional Worker capabilities from **Extension (`5`)**. See [Extensions](https://github.com/tibame201020/Queqiao/blob/main/docs/extensions.md).
+- Install and attach optional Worker capabilities from **Extension (`5`)**. See [Extensions](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/extensions.md).
 - Run **Diagnostics (`6`)** after topology, membership, or Extension changes.
-- For scripts/CI, use the [Classic / leaf CLI](https://github.com/tibame201020/Queqiao/blob/main/docs/cli/README.md) instead of driving the TUI.
+- For scripts/CI, use the [Classic / leaf CLI](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/cli/README.md) instead of driving the TUI.
 
 Workstation navigation: `1..6` switch domains, arrows move/select, `Enter` inspects or runs an action, `i` opens Detailed Info, `?` opens Help, `,` opens Appearance Settings, and `q` exits when no modal owns input.
 
-The root README keeps only recordings needed to explain a task that benefits from motion. Per-control recordings, Appearance behavior, and Detailed Info references live in the [Workstation guide](https://github.com/tibame201020/Queqiao/blob/main/docs/workstation/README.md).
+The root README keeps only recordings needed to explain a task that benefits from motion. Per-control recordings, Appearance behavior, and Detailed Info references live in the [Workstation guide](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/workstation/README.md).
 
 ## Configuration and persistence
 
@@ -154,15 +154,15 @@ Queqiao separates **config**, **durable data**, **operational state**, and **eph
 queqiao doctor paths
 ```
 
-See [Configuration & persistence](https://github.com/tibame201020/Queqiao/blob/main/docs/configuration-persistence.md) for Windows/Linux/WSL paths, secrets, membership, Extension Hub storage, logs/PIDs, backup guidance, and `QUEQIAO_*` path overrides.
+See [Configuration & persistence](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/configuration-persistence.md) for Windows/Linux/WSL paths, secrets, membership, Extension Hub storage, logs/PIDs, backup guidance, and `QUEQIAO_*` path overrides.
 
 ## Documentation
 
-- [Workstation](https://github.com/tibame201020/Queqiao/blob/main/docs/workstation/README.md) — operator UI, controls, Appearance, Detailed Info, actions/modals, and recorded UI.
-- [Classic / leaf CLI](https://github.com/tibame201020/Queqiao/blob/main/docs/cli/README.md) — command-oriented workflows and real PTY recordings.
-- [CLI reference](https://github.com/tibame201020/Queqiao/blob/main/docs/cli/reference.md) — complete command surface, selectors, JSON output, and shell completion.
-- [Configuration & persistence](https://github.com/tibame201020/Queqiao/blob/main/docs/configuration-persistence.md) — on-disk model, secrets, backups, and cross-OS paths.
-- [Workspace authority](https://github.com/tibame201020/Queqiao/blob/main/docs/workspace-authority.md) · [Extensions](https://github.com/tibame201020/Queqiao/blob/main/docs/extensions.md) · [Operations](https://github.com/tibame201020/Queqiao/blob/main/docs/operations.md) · [Architecture](https://github.com/tibame201020/Queqiao/blob/main/docs/architecture.md)
-- [Validation evidence](https://github.com/tibame201020/Queqiao/blob/main/docs/validation/README.md) · [Contributing](https://github.com/tibame201020/Queqiao/blob/main/CONTRIBUTING.md) · [Security](https://github.com/tibame201020/Queqiao/blob/main/SECURITY.md)
+- [Workstation](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/workstation/README.md) — operator UI, controls, Appearance, Detailed Info, actions/modals, and recorded UI.
+- [Classic / leaf CLI](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/cli/README.md) — command-oriented workflows and real PTY recordings.
+- [CLI reference](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/cli/reference.md) — complete command surface, selectors, JSON output, and shell completion.
+- [Configuration & persistence](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/configuration-persistence.md) — on-disk model, secrets, backups, and cross-OS paths.
+- [Workspace authority](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/workspace-authority.md) · [Extensions](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/extensions.md) · [Operations](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/operations.md) · [Architecture](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/architecture.md)
+- [Validation evidence](https://github.com/Jeff-Hsu024/Queqiao/blob/main/docs/validation/README.md) · [Contributing](https://github.com/Jeff-Hsu024/Queqiao/blob/main/CONTRIBUTING.md) · [Security](https://github.com/Jeff-Hsu024/Queqiao/blob/main/SECURITY.md)
 
 Queqiao was inspired by [Waishnav DevSpace](https://github.com/Waishnav/devspace) but is an independent implementation with no affiliation or endorsement.
