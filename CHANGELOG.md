@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.24 - 2026-12-01
+
+- Accepts OAuth state up to 8192 UTF-8 bytes for Gemini and other MCP clients; raises only the authorization form parser limit to 64 KiB for percent encoding, while preserving PKCE, registered redirect URI, resource, approval secret and token-body validation.
+- Adds OAuth state boundary, opaque round-trip, duplicate-parameter and security regression tests.
+- Updates npm repository metadata and README source links to Jeff-Hsu024/Queqiao without renaming the existing npm package.
+- Updates compatible MCP SDK, Zod and transitive production dependencies to clear the production dependency audit gate.
+
 ## 0.9.23 - 2026-10-21
 
 - Fixes `queqiao update` to target the npm prefix containing the invoking CLI instead of a potentially unrelated global npm prefix (notably WSL user-local installs); reports actual old/new package versions and installation prefix while retaining unmanaged-runtime skip behavior.
