@@ -6,8 +6,8 @@
   "dependencies": {
     "@grpc/grpc-js": "^1.14.5",
     "@modelcontextprotocol/express": "2.0.2",
-    "@modelcontextprotocol/node": "2.0.0",
-    "@modelcontextprotocol/server": "2.3.1",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
     "@queqiao/audit": "0.1.0",
     "@queqiao/browser-harness-runtime": "0.1.0",
     "@queqiao/config": "0.1.0",
@@ -26,6 +26,6 @@
     "pg": "8.16.3",
     "ws": "8.21.3",
     "yaml": "^2.9.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   }
 }

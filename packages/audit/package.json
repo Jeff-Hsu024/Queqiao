@@ -7,6 +7,6 @@
   "types": "./dist/index.d.ts",
   "dependencies": {
     "@queqiao/platform-paths": "0.1.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   }
 }
