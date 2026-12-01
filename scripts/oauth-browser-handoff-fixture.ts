@@ -1,0 +1,41 @@
+/** Local, synthetic browser acceptance fixture. Run with npx tsx scripts/oauth-browser-handoff-fixture.ts; stop with Ctrl+C. */
+import { createHash } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import express from "express";
+import { OAuthService } from "../apps/gateway/src/oauth.js";
+import type { GatewayRuntimeConfig } from "../apps/gateway/src/config.js";
+const stateDir = await mkdtemp(path.join(os.tmpdir(), "queqiao-browser-fixture-"));
+const base = new URL("http://127.0.0.1:28681/prefix/");
+const redirectUri = "http://127.0.0.1:28682/callback";
+const resource = new URL("mcp", base).href;
+const verifier = "v".repeat(43);
+const state = "s".repeat(4090) + String.fromCharCode(37,38,60,62,34,39);
+const config: GatewayRuntimeConfig = {port:28681, publicBaseUrl:base, resourceUrl:resource, stateDir, approvalSecret:"synthetic-test-approval", jwtSecret:new TextEncoder().encode("synthetic-fixture-signing-secret-not-production"), trustProxyHops:0, allowedRedirectOrigins:new Set(["http://127.0.0.1"]), extensions:[], configDirectory:stateDir};
+const oauth = new OAuthService(config); await oauth.initialize();
+const gateway = express(); gateway.use("/prefix",oauth.router);
+const server = gateway.listen(28681,"127.0.0.1");
+const registration = await fetch(new URL("oauth/register",base),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({client_name:"Synthetic browser fixture",redirect_uris:[redirectUri]})});
+if(registration.status!==201)throw new Error("registration failed");
+const client = await registration.json() as {client_id:string};
+const params = {client_id:client.client_id,redirect_uri:redirectUri,response_type:"code",code_challenge:createHash("sha256").update(verifier).digest("base64url"),code_challenge_method:"S256",resource,state};
+const callback = express();
+callback.get("/callback",async(req,res)=>{
+  if(req.query.state!==state || req.query.iss!==base.href || typeof req.query.code!=="string")return res.status(400).send("CALLBACK_MISMATCH");
+  const token=await fetch(new URL("oauth/token",base),{method:"POST",body:new URLSearchParams({grant_type:"authorization_code",code:req.query.code,client_id:client.client_id,redirect_uri:redirectUri,resource,code_verifier:verifier})});
+  if(token.status!==200)return res.status(400).send("TOKEN_EXCHANGE_FAILED");
+  await token.arrayBuffer();
+  console.log("CALLBACK_STATE_AND_TOKEN_PASS");
+  res.redirect(302,"http://localhost:28683/done");
+});
+const cb=callback.listen(28682,"127.0.0.1");
+const destination=express(); destination.get("/done",(_req,res)=>{console.log("FINAL_ORIGIN_REACHED");res.send("BROWSER_HANDOFF_PASS");});
+const last=destination.listen(28683);
+const authorize=new URL("oauth/authorize",base);authorize.search=new URLSearchParams(params).toString();
+console.log("AUTHORIZE_URL="+authorize.href);
+console.log("APPROVAL=synthetic-test-approval");
+let closing=false;
+async function shutdown(){if(closing)return;closing=true;for(const s of [server,cb,last])s.close();await rm(stateDir,{recursive:true,force:true});process.exit(0);}
+process.on("SIGINT",()=>void shutdown());process.on("SIGTERM",()=>void shutdown());
+setTimeout(()=>void shutdown(),120000).unref();

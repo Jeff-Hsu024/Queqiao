@@ -80,6 +80,40 @@ describe("OAuth state compatibility", () => {
       await request(app).post("/oauth/authorize").type("form").send({ ...data, ...change, approval_secret: "test-approval" }).expect(400);
     }
   });
+  it.each([4096, 8192])("browser handoff preserves opaque %i-byte state without a redirect header", async (size) => {
+    const state = String.fromCharCode(37, 38, 60, 62, 34, 39).repeat(Math.ceil(size / 6)).slice(0, size);
+    const page = await request(app).get("/oauth/authorize").query(authorization).expect(200);
+    expect(page.text).toContain('name="browser_handoff" value="1"');
+    const approved = await request(app).post("/oauth/authorize").type("form").send({ ...authorization, state, browser_handoff: "1", approval_secret: "test-approval" }).expect(200);
+    expect(approved.headers.location).toBeUndefined();
+    expect(approved.headers["cache-control"]).toBe("no-store");
+    expect(approved.headers["referrer-policy"]).toBe("no-referrer");
+    expect(approved.headers["content-security-policy"]).toContain("form-action 'none'");
+    expect(approved.headers["content-security-policy"]).toContain("default-src 'none'");
+    expect(approved.text).not.toContain("test-approval");
+    expect(approved.text).not.toContain("<script");
+    const target = approved.text.match(/<a href="([^"]+)" rel="noreferrer">Continue<\/a>/)?.[1];
+    expect(target).toBeDefined();
+    expect(approved.text).toContain('content="0;url=' + target + '"');
+    const callback = new URL(target!.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">"));
+    expect(callback.origin + callback.pathname).toBe(redirectUri);
+    expect(callback.searchParams.get("state")).toBe(state);
+    expect(callback.searchParams.get("iss")).toBe("https://gateway.example/");
+    const tokenRequest = { grant_type: "authorization_code", code: callback.searchParams.get("code"), client_id: authorization.client_id, redirect_uri: redirectUri, resource, code_verifier: verifier };
+    await request(app).post("/oauth/token").type("form").send(tokenRequest).expect(200);
+    await request(app).post("/oauth/token").type("form").send(tokenRequest).expect(400);
+  });
+  it("enforces browser handoff approval and rejects invalid or repeated selectors", async () => {
+    const data = { ...authorization, state: "s".repeat(4096), browser_handoff: "1" };
+    await request(app).post("/oauth/authorize").type("form").send({ ...data, approval_secret: "wrong" }).expect(403);
+    for (const change of [{ redirect_uri: origin + "/a/other" }, { resource: "https://wrong.example/mcp" }, { code_challenge_method: "plain" }, { state: "x".repeat(8193) }]) {
+      const denied = await request(app).post("/oauth/authorize").type("form").send({ ...data, ...change, approval_secret: "test-approval" }).expect(400);
+      expect(denied.text).not.toContain("http-equiv");
+    }
+    await request(app).post("/oauth/authorize").type("form").send({ ...data, browser_handoff: "0", approval_secret: "test-approval" }).expect(400, "Invalid browser_handoff");
+    const duplicate = new URLSearchParams({ ...data, approval_secret: "test-approval" }); duplicate.append("browser_handoff", "1");
+    await request(app).post("/oauth/authorize").type("form").send(duplicate.toString()).expect(400, "Invalid browser_handoff");
+  });
   it("keeps a hard authorization form body bound", async () => {
     await request(app).post("/oauth/authorize").type("form").send("state=" + "x".repeat(65536)).expect(413);
   });
